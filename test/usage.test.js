@@ -11,7 +11,7 @@ const unix = (iso) => Date.parse(iso) / 1000;
 const quotas = (session, extra) => JSON.stringify({ included: { session, ...extra } });
 
 test('abonnement à quotas : part restante convertie en part utilisée', () => {
-  const m = usage.snapshotMessage(usage.parseBalance(fixture('balance-legacy.json')), 42, 1000);
+  const m = usage.snapshotMessage(usage.parseBalance(fixture('balance-legacy.json')), 42, 1000, true);
   assert.deepEqual(m, {
     STATUS: 0, ACCOUNT: 42, FETCHED_AT: 1000, PLAN: 1,
     SESSION_USED: 3550, SESSION_RESET: unix('2026-10-07T13:00:00Z'),
@@ -22,7 +22,7 @@ test('abonnement à quotas : part restante convertie en part utilisée', () => {
 });
 
 test('abonnement à crédits', () => {
-  const m = usage.snapshotMessage(usage.parseBalance(fixture('balance-credits.json')), 42, 1000);
+  const m = usage.snapshotMessage(usage.parseBalance(fixture('balance-credits.json')), 42, 1000, true);
   assert.deepEqual(m, {
     STATUS: 0, ACCOUNT: 42, FETCHED_AT: 1000, PLAN: 2,
     SESSION_USED: -1, SESSION_RESET: 0, WEEKLY_USED: -1, WEEKLY_RESET: 0,
@@ -68,10 +68,9 @@ test('dates : nanosecondes, secondes, millisecondes, illisible', () => {
 });
 
 test('montants', () => {
-  assert.equal(usage.dollars(1234567.891), '1 234 567,89 $');
-  assert.equal(usage.dollars(0.042), '0,042 $');
-  assert.equal(usage.dollars(0), '0,00 $');
-  assert.equal(usage.dollars(-3.5), '-3,50 $');
+  const values = [1234567.891, 0.042, 0, -3.5];
+  assert.deepEqual(values.map((v) => usage.dollars(v, true)), ['1 234 567,89 $', '0,042 $', '0,00 $', '-3,50 $']);
+  assert.deepEqual(values.map((v) => usage.dollars(v, false)), ['$1,234,567.89', '$0.042', '$0.00', '-$3.50']);
 });
 
 test('codes HTTP', () => {

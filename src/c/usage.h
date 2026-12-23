@@ -53,6 +53,7 @@ int usage_percent(int32_t used);
 GColor usage_color(int32_t used);
 
 // « 15:00 » aujourd'hui, « lun. 02:00 » à moins de 6 jours, « 15 oct. » au-delà.
+// En anglais : « 3:00 PM » ou « 15:00 » selon la montre, « Mon 02:00 », « Oct 15 ».
 void usage_format_time(char *buffer, size_t size, time_t time, time_t now);
 
 // Sous-titre de l'app dans le menu de la montre.

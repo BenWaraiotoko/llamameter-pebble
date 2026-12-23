@@ -1,9 +1,10 @@
 {
   "name": "llamameter-pebble",
   "author": "BenWaraiotoko",
-  "version": "1.0.0",
-  "description": "Quotas et crédits Ollama Cloud sur Pebble Time 2",
+  "version": "2.1.0",
+  "description": "Quotas, crédits et requêtes Ollama Cloud sur Pebble Time 2",
   "keywords": ["pebble-app"],
+  "license": "MIT",
   "private": true,
   "scripts": {
     "test": "node --test 'test/*.test.js'"
@@ -20,7 +21,7 @@
       {
         "name": "Internet",
         "parameters": { "domains": ["ollama.com"] },
-        "reason": "Pour lire ton solde Ollama Cloud",
+        "reason": "To read your Ollama Cloud usage",
         "required": true
       }
     ],
@@ -42,7 +43,15 @@
       "CREDITS_RESET",
       "CREDITS_BALANCE",
       "CREDITS_ALLOWANCE",
-      "PURCHASED"
+      "PURCHASED",
+      "ACTIVITY_STATUS",
+      "ACTIVITY_WEEKDAY",
+      "ACTIVITY_DAYS",
+      "ACTIVITY_TOTAL",
+      "ACTIVITY_HAS_MODELS",
+      "MODELS_RECENT",
+      "MODELS_MONTH",
+      "LANGUAGE"
     ],
     "resources": {
       "media": [
@@ -51,6 +60,11 @@
           "name": "IMAGE_MENU_ICON",
           "file": "images/menu_icon.png",
           "menuIcon": true
+        },
+        {
+          "type": "bitmap",
+          "name": "IMAGE_LOGO",
+          "file": "images/logo.png"
         }
       ]
     }

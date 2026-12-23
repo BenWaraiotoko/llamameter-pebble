@@ -3,6 +3,7 @@
 #
 # Feel free to customize this to your needs.
 #
+import base64
 import os.path
 
 top = '.'
@@ -23,7 +24,18 @@ def configure(ctx):
     ctx.load('pebble_sdk')
 
 
+def phone_image(ctx, path):
+    """Image en adresse `data:`, pour ne dépendre d'aucun hébergement."""
+    return 'data:image/png;base64,' + base64.b64encode(ctx.path.find_node(path).read('rb')).decode()
+
+
 def build(ctx):
+    # Images montrées par l'app Pebble de l'iPhone quand l'app n'est pas installée depuis l'appstore.
+    images = {'list': phone_image(ctx, 'store/icon_80.png'),
+              'screenshot': phone_image(ctx, 'store/quotas-en.png')}
+    for platform in ctx.env.TARGET_PLATFORMS:
+        ctx.all_envs[platform].PROJECT_INFO['images'] = images
+
     ctx.load('pebble_sdk')
 
     build_worker = os.path.exists('worker_src')

@@ -1,10 +1,11 @@
 'use strict';
 
-// La clé API reste sur l'iPhone, dans le localStorage de l'app Pebble. Elle n'a volontairement
+// La clé API reste sur le téléphone, dans le localStorage de l'app Pebble. Elle n'a volontairement
 // pas de clé AppMessage dans package.json : elle ne peut pas être envoyée à la montre.
 
 var API_KEY = 'apiKey';
 var ACCOUNT = 'account';
+var LANGUAGE = 'language';
 
 function get() {
   var apiKey = localStorage.getItem(API_KEY);
@@ -29,4 +30,32 @@ function clear() {
   localStorage.removeItem(ACCOUNT);
 }
 
-module.exports = { get: get, normalize: normalize, save: save, clear: clear };
+/** « fr », « en », ou « auto » si l'utilisateur n'a rien imposé. */
+function language() {
+  var choice = localStorage.getItem(LANGUAGE);
+  return choice === 'fr' || choice === 'en' ? choice : 'auto';
+}
+
+function saveLanguage(choice) {
+  if (choice === 'fr' || choice === 'en') localStorage.setItem(LANGUAGE, choice);
+  else localStorage.removeItem(LANGUAGE);
+}
+
+/** En automatique, le français l'emporte dès que la montre ou le téléphone est en français. */
+function isFrench() {
+  var choice = language();
+  if (choice !== 'auto') return choice === 'fr';
+  var watch = Pebble.getActiveWatchInfo ? Pebble.getActiveWatchInfo() : null;
+  var phone = typeof navigator === 'undefined' ? null : navigator.language;
+  return [watch && watch.language, phone].some(function (locale) { return /^fr([-_]|$)/i.test(locale || ''); });
+}
+
+module.exports = {
+  get: get,
+  normalize: normalize,
+  save: save,
+  clear: clear,
+  language: language,
+  saveLanguage: saveLanguage,
+  isFrench: isFrench
+};

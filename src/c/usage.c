@@ -1,3 +1,4 @@
+#include "ui.h"
 #include "usage.h"
 
 // À incrémenter si la structure `Usage` change : une ancienne mesure est alors ignorée.
@@ -38,23 +39,30 @@ GColor usage_color(int32_t used) {
 }
 
 void usage_format_time(char *buffer, size_t size, time_t time, time_t now) {
-  static const char *const DAYS[] = { "dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam." };
-  static const char *const MONTHS[] = { "janv.", "févr.", "mars", "avr.", "mai", "juin",
-                                        "juil.", "août", "sept.", "oct.", "nov.", "déc." };
+  static const char *const DAYS_FR[] = { "dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam." };
+  static const char *const DAYS_EN[] = { "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat" };
+  static const char *const MONTHS_FR[] = { "janv.", "févr.", "mars", "avr.", "mai", "juin",
+                                           "juil.", "août", "sept.", "oct.", "nov.", "déc." };
+  static const char *const MONTHS_EN[] = { "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+                                           "Jul", "Aug", "Sep", "Oct", "Nov", "Dec" };
   // localtime() réutilise le même tampon à chaque appel.
   struct tm today = *localtime(&now);
   struct tm day = *localtime(&time);
 
   char clock[12];
   strftime(clock, sizeof(clock), clock_is_24h_style() ? "%H:%M" : "%I:%M %p", &day);
+  // « 3:00 PM », sans le zéro que `%I` ajoute.
+  if (!clock_is_24h_style() && clock[0] == '0') memmove(clock, clock + 1, strlen(clock));
 
   int32_t distance = time > now ? time - now : now - time;
   if (day.tm_year == today.tm_year && day.tm_yday == today.tm_yday) {
     snprintf(buffer, size, "%s", clock);
   } else if (distance < 6 * SECONDS_PER_DAY) {
-    snprintf(buffer, size, "%s %s", DAYS[day.tm_wday], clock);
+    snprintf(buffer, size, "%s %s", TR(DAYS_EN, DAYS_FR)[day.tm_wday], clock);
+  } else if (ui_is_french()) {
+    snprintf(buffer, size, "%d %s", day.tm_mday, MONTHS_FR[day.tm_mon]);
   } else {
-    snprintf(buffer, size, "%d %s", day.tm_mday, MONTHS[day.tm_mon]);
+    snprintf(buffer, size, "%s %d", MONTHS_EN[day.tm_mon], day.tm_mday);
   }
 }
 
@@ -83,7 +91,7 @@ static void prv_reload_glance(AppGlanceReloadSession *session, size_t limit, voi
 
   if (usage->plan == PlanCredits && limit >= 1) {
     if (usage_window_expired(&usage->credits, now)) return;
-    snprintf(text, sizeof(text), "%s restants", usage->balance);
+    snprintf(text, sizeof(text), TR("%s left", "%s restants"), usage->balance);
     prv_add_slice(session, text, usage->credits.resets_at);
     return;
   }
@@ -100,16 +108,16 @@ static void prv_reload_glance(AppGlanceReloadSession *session, size_t limit, voi
     time_t session_end = usage->session.resets_at, weekly_end = usage->weekly.resets_at;
     if (session_end && weekly_end) shown_until = session_end < weekly_end ? session_end : weekly_end;
     else shown_until = session_end ? session_end : weekly_end;
-    snprintf(text, sizeof(text), "Sess. %d %% · sem. %d %%", session_percent, weekly_percent);
+    snprintf(text, sizeof(text), TR("Sess. %d%% · week %d%%", "Sess. %d %% · sem. %d %%"), session_percent, weekly_percent);
     prv_add_slice(session, text, shown_until);
     limit--;
     if (!shown_until) return;
   }
   if (has_weekly && limit >= 1 && (!shown_until || usage->weekly.resets_at != shown_until)) {
-    snprintf(text, sizeof(text), "Semaine %d %%", weekly_percent);
+    snprintf(text, sizeof(text), TR("Week %d%%", "Semaine %d %%"), weekly_percent);
     prv_add_slice(session, text, usage->weekly.resets_at);
   } else if (has_session && limit >= 1 && (!shown_until || usage->session.resets_at != shown_until)) {
-    snprintf(text, sizeof(text), "Session %d %%", session_percent);
+    snprintf(text, sizeof(text), TR("Session %d%%", "Session %d %%"), session_percent);
     prv_add_slice(session, text, usage->session.resets_at);
   }
 }

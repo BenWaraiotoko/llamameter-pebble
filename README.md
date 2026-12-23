@@ -1,12 +1,22 @@
 # LlamaMeter pour Pebble Time 2
 
-Quotas et crédits [Ollama Cloud](https://ollama.com) au poignet. Version montre de [LlamaMeter iOS](https://github.com/BenWaraiotoko/llamameter-ios).
+<img src="store/icon_144.png" width="96" alt="Logo LlamaMeter">
 
-| Quotas | Crédits | Menu de la montre |
+Quotas, crédits et requêtes [Ollama Cloud](https://ollama.com) au poignet. Version montre de mon app iOS LlamaMeter.
+
+| Quotas | Requêtes | Modèles |
 |---|---|---|
-| ![Session et semaine](docs/screenshots/quotas.png) | ![Crédits](docs/screenshots/credits.png) | ![Sous-titre du menu](docs/screenshots/menu.png) |
+| ![Session et semaine](docs/screenshots/quotas.png) | ![Requêtes par jour](docs/screenshots/requetes.png) | ![Part de chaque modèle](docs/screenshots/modeles.png) |
 
+| Abonnement à crédits | Menu de la montre |
+|---|---|
+| ![Crédits](docs/screenshots/credits.png) | ![Sous-titre du menu](docs/screenshots/menu.png) |
+
+- **Haut** et **Bas** changent d'écran : quotas, requêtes par jour, modèles sur 7 jours, modèles sur 30 jours.
 - **Select** (bouton du milieu) actualise. L'app actualise aussi à l'ouverture.
+- Les jours sont des jours UTC, comme dans l'API. Comme sur iOS, « 7 jours » désigne les 7 derniers jours et le jour en cours, plus sombre dans le graphique car incomplet.
+- L'app est en français si la montre ou le téléphone l'est, en anglais sinon. Le réglage **Langue** permet d'imposer l'une ou l'autre.
+- Au-delà de 5 modèles, les moins utilisés sont réunis dans « Autres ».
 - Hors ligne, la dernière mesure reste affichée avec son heure.
 - Un quota dont l'heure de réinitialisation est passée affiche « – » au lieu d'une ancienne valeur.
 - Le sous-titre du menu date de la dernière ouverture de l'app et disparaît à la réinitialisation du quota.
@@ -29,25 +39,35 @@ Quotas et crédits [Ollama Cloud](https://ollama.com) au poignet. Version montre
 
 Désactive ensuite **Dev Connection**, qui consomme de la batterie.
 
+Le logo et la capture affichés par l'app Pebble de l'iPhone sont embarqués à la compilation (`wscript`). Il faut l'app Pebble 2.2 ou plus récente ; les précédentes montrent une icône générique.
+
 ## Clé API
 
-- Elle est stockée sur l'iPhone, dans les données de l'app Pebble. Ce n'est **pas** le trousseau iOS : utilise une clé dédiée, révocable.
+- Elle est stockée sur le téléphone, dans les données de l'app Pebble. Ce n'est **pas** le trousseau iOS : utilise une clé dédiée, révocable.
 - Elle n'est jamais envoyée à la montre ni réaffichée dans les réglages.
 - `package.json` n'autorise le réseau que vers `ollama.com`.
 - Ne saisis pas ta vraie clé dans l'émulateur : l'outil `pebble` l'écrit dans le terminal.
+
+## Publier
+
+Tout ce que demande l'appstore Pebble est dans [store/listing.md](store/listing.md). L'app n'est pas encore publiée.
 
 ## Développement
 
 ```
 src/pkjs/   JS exécuté par l'app Pebble de l'iPhone
-  index.js      événements, limite d'un appel toutes les 6 s
-  client.js     GET /api/balance
-  usage.js      lecture et validation de la réponse, message pour la montre
-  settings.js   clé API
-  config.js     page de réglages embarquée
+  index.js      événements, au plus une actualisation (deux appels) toutes les 12 s
+  client.js     GET /api/balance, puis /api/usage
+  usage.js      quotas et crédits : lecture, validation, message pour la montre
+  activity.js   requêtes par jour et par modèle : idem
+  settings.js   clé API et langue
+  config.js     page de réglages embarquée, dans les deux langues
 src/c/      app de la montre
-  main.c        affichage et échanges avec l'iPhone
-  usage.c       dernière mesure, formats, sous-titre du menu
+  main.c        écrans, boutons et échanges avec l'iPhone
+  usage.c       quotas et crédits : dernière mesure, formats, sous-titre du menu
+  activity.c    requêtes : dernière mesure, graphique et modèles
+  ui.c          langue et texte
+store/      fiche, icônes et captures pour l'appstore Pebble
 ```
 
 Prérequis : Node.js, `brew install libpng`, puis l'outil Pebble, qui demande Python 3.10 à 3.13 :
@@ -70,4 +90,15 @@ npm test
 pebble build && pebble install --emulator emery
 ```
 
-Les statuts et les types d'abonnement sont définis en double, dans `src/pkjs/usage.js` et `src/c/usage.h` : ils doivent rester identiques.
+Chaque texte de la montre s'écrit `TR("anglais", "français")` ; ceux des réglages sont au début de `config.js`.
+
+Définis en double, à garder identiques :
+
+- les statuts et les types d'abonnement, dans `src/pkjs/usage.js` et `src/c/usage.h` ;
+- le nombre de jours, le nombre de modèles et la taille des noms, dans `src/pkjs/activity.js` et `src/c/activity.h`.
+
+## Licence
+
+[MIT](LICENSE).
+
+LlamaMeter est un projet indépendant, ni affilié à Ollama, ni approuvé ou sponsorisé par Ollama.

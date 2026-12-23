@@ -1,0 +1,561 @@
+{
+  "range": "30d",
+  "scope": "self",
+  "granularity": "day",
+  "group_by": "model",
+  "from": "2026-09-07T00:00:00Z",
+  "until": "2026-10-07T09:24:53.029346533Z",
+  "totals": {
+    "request_count": 825,
+    "groups": [
+      {
+        "model": "gpt-oss:120b",
+        "request_count": 484
+      },
+      {
+        "model": "qwen3-coder:480b",
+        "request_count": 235
+      },
+      {
+        "model": "web_search",
+        "request_count": 106
+      }
+    ]
+  },
+  "buckets": [
+    {
+      "from": "2026-09-07T00:00:00Z",
+      "until": "2026-09-08T00:00:00Z",
+      "request_count": 12,
+      "groups": [
+        {
+          "model": "gpt-oss:120b",
+          "request_count": 7
+        },
+        {
+          "model": "qwen3-coder:480b",
+          "request_count": 3
+        },
+        {
+          "model": "web_search",
+          "request_count": 2
+        }
+      ]
+    },
+    {
+      "from": "2026-09-08T00:00:00Z",
+      "until": "2026-09-09T00:00:00Z",
+      "request_count": 0,
+      "groups": []
+    },
+    {
+      "from": "2026-09-09T00:00:00Z",
+      "until": "2026-09-10T00:00:00Z",
+      "request_count": 35,
+      "groups": [
+        {
+          "model": "gpt-oss:120b",
+          "request_count": 21
+        },
+        {
+          "model": "qwen3-coder:480b",
+          "request_count": 10
+        },
+        {
+          "model": "web_search",
+          "request_count": 4
+        }
+      ]
+    },
+    {
+      "from": "2026-09-10T00:00:00Z",
+      "until": "2026-09-11T00:00:00Z",
+      "request_count": 48,
+      "groups": [
+        {
+          "model": "gpt-oss:120b",
+          "request_count": 28
+        },
+        {
+          "model": "qwen3-coder:480b",
+          "request_count": 14
+        },
+        {
+          "model": "web_search",
+          "request_count": 6
+        }
+      ]
+    },
+    {
+      "from": "2026-09-11T00:00:00Z",
+      "until": "2026-09-12T00:00:00Z",
+      "request_count": 27,
+      "groups": [
+        {
+          "model": "gpt-oss:120b",
+          "request_count": 16
+        },
+        {
+          "model": "qwen3-coder:480b",
+          "request_count": 8
+        },
+        {
+          "model": "web_search",
+          "request_count": 3
+        }
+      ]
+    },
+    {
+      "from": "2026-09-12T00:00:00Z",
+      "until": "2026-09-13T00:00:00Z",
+      "request_count": 9,
+      "groups": [
+        {
+          "model": "gpt-oss:120b",
+          "request_count": 5
+        },
+        {
+          "model": "qwen3-coder:480b",
+          "request_count": 2
+        },
+        {
+          "model": "web_search",
+          "request_count": 2
+        }
+      ]
+    },
+    {
+      "from": "2026-09-13T00:00:00Z",
+      "until": "2026-09-14T00:00:00Z",
+      "request_count": 0,
+      "groups": []
+    },
+    {
+      "from": "2026-09-14T00:00:00Z",
+      "until": "2026-09-15T00:00:00Z",
+      "request_count": 41,
+      "groups": [
+        {
+          "model": "gpt-oss:120b",
+          "request_count": 24
+        },
+        {
+          "model": "qwen3-coder:480b",
+          "request_count": 12
+        },
+        {
+          "model": "web_search",
+          "request_count": 5
+        }
+      ]
+    },
+    {
+      "from": "2026-09-15T00:00:00Z",
+      "until": "2026-09-16T00:00:00Z",
+      "request_count": 56,
+      "groups": [
+        {
+          "model": "gpt-oss:120b",
+          "request_count": 33
+        },
+        {
+          "model": "qwen3-coder:480b",
+          "request_count": 16
+        },
+        {
+          "model": "web_search",
+          "request_count": 7
+        }
+      ]
+    },
+    {
+      "from": "2026-09-16T00:00:00Z",
+      "until": "2026-09-17T00:00:00Z",
+      "request_count": 33,
+      "groups": [
+        {
+          "model": "gpt-oss:120b",
+          "request_count": 19
+        },
+        {
+          "model": "qwen3-coder:480b",
+          "request_count": 9
+        },
+        {
+          "model": "web_search",
+          "request_count": 5
+        }
+      ]
+    },
+    {
+      "from": "2026-09-17T00:00:00Z",
+      "until": "2026-09-18T00:00:00Z",
+      "request_count": 22,
+      "groups": [
+        {
+          "model": "gpt-oss:120b",
+          "request_count": 13
+        },
+        {
+          "model": "qwen3-coder:480b",
+          "request_count": 6
+        },
+        {
+          "model": "web_search",
+          "request_count": 3
+        }
+      ]
+    },
+    {
+      "from": "2026-09-18T00:00:00Z",
+      "until": "2026-09-19T00:00:00Z",
+      "request_count": 18,
+      "groups": [
+        {
+          "model": "gpt-oss:120b",
+          "request_count": 10
+        },
+        {
+          "model": "qwen3-coder:480b",
+          "request_count": 5
+        },
+        {
+          "model": "web_search",
+          "request_count": 3
+        }
+      ]
+    },
+    {
+      "from": "2026-09-19T00:00:00Z",
+      "until": "2026-09-20T00:00:00Z",
+      "request_count": 4,
+      "groups": [
+        {
+          "model": "gpt-oss:120b",
+          "request_count": 2
+        },
+        {
+          "model": "qwen3-coder:480b",
+          "request_count": 1
+        },
+        {
+          "model": "web_search",
+          "request_count": 1
+        }
+      ]
+    },
+    {
+      "from": "2026-09-20T00:00:00Z",
+      "until": "2026-09-21T00:00:00Z",
+      "request_count": 0,
+      "groups": []
+    },
+    {
+      "from": "2026-09-21T00:00:00Z",
+      "until": "2026-09-22T00:00:00Z",
+      "request_count": 39,
+      "groups": [
+        {
+          "model": "gpt-oss:120b",
+          "request_count": 23
+        },
+        {
+          "model": "qwen3-coder:480b",
+          "request_count": 11
+        },
+        {
+          "model": "web_search",
+          "request_count": 5
+        }
+      ]
+    },
+    {
+      "from": "2026-09-22T00:00:00Z",
+      "until": "2026-09-23T00:00:00Z",
+      "request_count": 44,
+      "groups": [
+        {
+          "model": "gpt-oss:120b",
+          "request_count": 26
+        },
+        {
+          "model": "qwen3-coder:480b",
+          "request_count": 13
+        },
+        {
+          "model": "web_search",
+          "request_count": 5
+        }
+      ]
+    },
+    {
+      "from": "2026-09-23T00:00:00Z",
+      "until": "2026-09-24T00:00:00Z",
+      "request_count": 51,
+      "groups": [
+        {
+          "model": "gpt-oss:120b",
+          "request_count": 30
+        },
+        {
+          "model": "qwen3-coder:480b",
+          "request_count": 15
+        },
+        {
+          "model": "web_search",
+          "request_count": 6
+        }
+      ]
+    },
+    {
+      "from": "2026-09-24T00:00:00Z",
+      "until": "2026-09-25T00:00:00Z",
+      "request_count": 60,
+      "groups": [
+        {
+          "model": "gpt-oss:120b",
+          "request_count": 36
+        },
+        {
+          "model": "qwen3-coder:480b",
+          "request_count": 18
+        },
+        {
+          "model": "web_search",
+          "request_count": 6
+        }
+      ]
+    },
+    {
+      "from": "2026-09-25T00:00:00Z",
+      "until": "2026-09-26T00:00:00Z",
+      "request_count": 29,
+      "groups": [
+        {
+          "model": "gpt-oss:120b",
+          "request_count": 17
+        },
+        {
+          "model": "qwen3-coder:480b",
+          "request_count": 8
+        },
+        {
+          "model": "web_search",
+          "request_count": 4
+        }
+      ]
+    },
+    {
+      "from": "2026-09-26T00:00:00Z",
+      "until": "2026-09-27T00:00:00Z",
+      "request_count": 7,
+      "groups": [
+        {
+          "model": "gpt-oss:120b",
+          "request_count": 4
+        },
+        {
+          "model": "qwen3-coder:480b",
+          "request_count": 2
+        },
+        {
+          "model": "web_search",
+          "request_count": 1
+        }
+      ]
+    },
+    {
+      "from": "2026-09-27T00:00:00Z",
+      "until": "2026-09-28T00:00:00Z",
+      "request_count": 3,
+      "groups": [
+        {
+          "model": "gpt-oss:120b",
+          "request_count": 1
+        },
+        {
+          "model": "web_search",
+          "request_count": 2
+        }
+      ]
+    },
+    {
+      "from": "2026-09-28T00:00:00Z",
+      "until": "2026-09-29T00:00:00Z",
+      "request_count": 25,
+      "groups": [
+        {
+          "model": "gpt-oss:120b",
+          "request_count": 15
+        },
+        {
+          "model": "qwen3-coder:480b",
+          "request_count": 7
+        },
+        {
+          "model": "web_search",
+          "request_count": 3
+        }
+      ]
+    },
+    {
+      "from": "2026-09-29T00:00:00Z",
+      "until": "2026-09-30T00:00:00Z",
+      "request_count": 38,
+      "groups": [
+        {
+          "model": "gpt-oss:120b",
+          "request_count": 22
+        },
+        {
+          "model": "qwen3-coder:480b",
+          "request_count": 11
+        },
+        {
+          "model": "web_search",
+          "request_count": 5
+        }
+      ]
+    },
+    {
+      "from": "2026-09-30T00:00:00Z",
+      "until": "2026-10-01T00:00:00Z",
+      "request_count": 47,
+      "groups": [
+        {
+          "model": "gpt-oss:120b",
+          "request_count": 28
+        },
+        {
+          "model": "qwen3-coder:480b",
+          "request_count": 14
+        },
+        {
+          "model": "web_search",
+          "request_count": 5
+        }
+      ]
+    },
+    {
+      "from": "2026-10-01T00:00:00Z",
+      "until": "2026-10-02T00:00:00Z",
+      "request_count": 52,
+      "groups": [
+        {
+          "model": "gpt-oss:120b",
+          "request_count": 31
+        },
+        {
+          "model": "qwen3-coder:480b",
+          "request_count": 15
+        },
+        {
+          "model": "web_search",
+          "request_count": 6
+        }
+      ]
+    },
+    {
+      "from": "2026-10-02T00:00:00Z",
+      "until": "2026-10-03T00:00:00Z",
+      "request_count": 31,
+      "groups": [
+        {
+          "model": "gpt-oss:120b",
+          "request_count": 18
+        },
+        {
+          "model": "qwen3-coder:480b",
+          "request_count": 9
+        },
+        {
+          "model": "web_search",
+          "request_count": 4
+        }
+      ]
+    },
+    {
+      "from": "2026-10-03T00:00:00Z",
+      "until": "2026-10-04T00:00:00Z",
+      "request_count": 10,
+      "groups": [
+        {
+          "model": "gpt-oss:120b",
+          "request_count": 6
+        },
+        {
+          "model": "qwen3-coder:480b",
+          "request_count": 3
+        },
+        {
+          "model": "web_search",
+          "request_count": 1
+        }
+      ]
+    },
+    {
+      "from": "2026-10-04T00:00:00Z",
+      "until": "2026-10-05T00:00:00Z",
+      "request_count": 6,
+      "groups": [
+        {
+          "model": "gpt-oss:120b",
+          "request_count": 3
+        },
+        {
+          "model": "qwen3-coder:480b",
+          "request_count": 1
+        },
+        {
+          "model": "web_search",
+          "request_count": 2
+        }
+      ]
+    },
+    {
+      "from": "2026-10-05T00:00:00Z",
+      "until": "2026-10-06T00:00:00Z",
+      "request_count": 42,
+      "groups": [
+        {
+          "model": "gpt-oss:120b",
+          "request_count": 25
+        },
+        {
+          "model": "qwen3-coder:480b",
+          "request_count": 12
+        },
+        {
+          "model": "web_search",
+          "request_count": 5
+        }
+      ]
+    },
+    {
+      "from": "2026-10-06T00:00:00Z",
+      "until": "2026-10-07T00:00:00Z",
+      "request_count": 36,
+      "groups": [
+        {
+          "model": "gpt-oss:120b",
+          "request_count": 21
+        },
+        {
+          "model": "qwen3-coder:480b",
+          "request_count": 10
+        },
+        {
+          "model": "web_search",
+          "request_count": 5
+        }
+      ]
+    },
+    {
+      "from": "2026-10-07T00:00:00Z",
+      "until": "2026-10-07T09:24:53.029346533Z",
+      "partial": true,
+      "request_count": 0,
+      "groups": []
+    }
+  ]
+}

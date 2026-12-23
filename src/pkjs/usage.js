@@ -43,11 +43,12 @@ function parseWindow(raw) {
   return { used: toShare(used), resetsAt: toUnix(raw.resets_at) };
 }
 
-/** « 72,50 $ », avec 3 décimales sous 0,10 $ pour ne pas afficher « 0,00 $ » à tort. */
-function dollars(value) {
+/** « $72.50 » ou « 72,50 $ », avec 3 décimales sous 0,10 $ pour ne pas afficher « 0,00 $ » à tort. */
+function dollars(value, french) {
   var parts = Math.abs(value).toFixed(value > 0 && value < 0.1 ? 3 : 2).split('.');
-  var units = parts[0].replace(/\B(?=(\d{3})+$)/g, ' ');
-  return (value < 0 ? '-' : '') + units + ',' + parts[1] + ' $';
+  var units = parts[0].replace(/\B(?=(\d{3})+$)/g, french ? ' ' : ',');
+  var sign = value < 0 ? '-' : '';
+  return french ? sign + units + ',' + parts[1] + ' $' : sign + '$' + units + '.' + parts[1];
 }
 
 /** Lève une erreur si le format est inconnu. */
@@ -76,7 +77,7 @@ function parseBalance(text) {
 }
 
 /** Message pour la montre. Tous les champs sont présents : un champ absent garderait l'ancienne valeur. */
-function snapshotMessage(usage, account, fetchedAt) {
+function snapshotMessage(usage, account, fetchedAt, french) {
   var isQuotas = usage.plan === PLAN.QUOTAS;
   var session = usage.session || { used: UNKNOWN, resetsAt: 0 };
   var weekly = usage.weekly || { used: UNKNOWN, resetsAt: 0 };
@@ -91,9 +92,9 @@ function snapshotMessage(usage, account, fetchedAt) {
     WEEKLY_RESET: weekly.resetsAt,
     CREDITS_USED: isQuotas ? UNKNOWN : usage.used,
     CREDITS_RESET: isQuotas ? 0 : usage.resetsAt,
-    CREDITS_BALANCE: isQuotas ? '' : dollars(usage.balance),
-    CREDITS_ALLOWANCE: isQuotas || usage.allowance <= 0 ? '' : dollars(usage.allowance),
-    PURCHASED: usage.purchased > 0 ? dollars(usage.purchased) : ''
+    CREDITS_BALANCE: isQuotas ? '' : dollars(usage.balance, french),
+    CREDITS_ALLOWANCE: isQuotas || usage.allowance <= 0 ? '' : dollars(usage.allowance, french),
+    PURCHASED: usage.purchased > 0 ? dollars(usage.purchased, french) : ''
   };
 }
 
