@@ -4,6 +4,8 @@
 
 Quotas, crédits et requêtes [Ollama Cloud](https://ollama.com) au poignet. Version montre de mon app iOS LlamaMeter.
 
+**[Installer depuis l'appstore Pebble](https://apps.repebble.com/2488f33cb90f4f71a779c849)**
+
 | Quotas | Requêtes | Modèles |
 |---|---|---|
 | ![Session et semaine](docs/screenshots/quotas.png) | ![Requêtes par jour](docs/screenshots/requetes.png) | ![Part de chaque modèle](docs/screenshots/modeles.png) |
@@ -23,6 +25,12 @@ Quotas, crédits et requêtes [Ollama Cloud](https://ollama.com) au poignet. Ver
 
 ## Installer sur la montre
 
+1. Ouvre [la page de LlamaMeter](https://apps.repebble.com/2488f33cb90f4f71a779c849) sur ton téléphone et ajoute l'app. Il faut une Pebble Time 2.
+2. Accepte l'accès Internet à `ollama.com` si l'app Pebble le demande. Sans lui, la montre affiche « Hors ligne ».
+3. Crée une clé réservée à la montre dans [Settings → Keys](https://ollama.com/settings/keys), puis colle-la dans les réglages de LlamaMeter, dans l'app Pebble.
+
+### Depuis le code source
+
 1. Dans l'app Pebble de l'iPhone, connecte-toi à ton compte Pebble, puis **Devices → ⋯ → Dev Connection**.
 2. Sur le Mac, avec le même compte :
 
@@ -34,12 +42,9 @@ Quotas, crédits et requêtes [Ollama Cloud](https://ollama.com) au poignet. Ver
    pebble build && pebble install --cloudpebble
    ```
 
-3. Accepte l'accès Internet à `ollama.com` si l'app Pebble le demande. Sans lui, la montre affiche « Hors ligne ».
-4. Crée une clé réservée à la montre dans [Settings → Keys](https://ollama.com/settings/keys), puis colle-la dans les réglages de LlamaMeter, dans l'app Pebble.
-
 Désactive ensuite **Dev Connection**, qui consomme de la batterie.
 
-Le logo et la capture affichés par l'app Pebble de l'iPhone sont embarqués à la compilation (`wscript`). Il faut l'app Pebble 2.2 ou plus récente ; les précédentes montrent une icône générique.
+Avec cette méthode, le logo et la capture affichés par l'app Pebble de l'iPhone sont embarqués à la compilation (`wscript`). Il faut l'app Pebble 2.2 ou plus récente ; les précédentes montrent une icône générique.
 
 ## Clé API
 
@@ -50,7 +55,7 @@ Le logo et la capture affichés par l'app Pebble de l'iPhone sont embarqués à 
 
 ## Publier
 
-Tout ce que demande l'appstore Pebble est dans [store/listing.md](store/listing.md). L'app n'est pas encore publiée.
+L'app est sur l'appstore Pebble en « Unlisted » : accessible par son lien, absente de la recherche. Le contenu de la fiche est dans [store/listing.md](store/listing.md). Pour une mise à jour, change la version dans `package.json`, puis **New Release** dans le Developer Dashboard.
 
 ## Développement
 

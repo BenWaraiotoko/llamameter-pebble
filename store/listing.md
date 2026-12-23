@@ -1,6 +1,8 @@
 # Fiche de l'appstore Pebble
 
-À saisir dans le [Developer Dashboard](https://developer.repebble.com/dashboard), bouton **New**. Ne pas utiliser `pebble publish` pour la première version : il publie aussitôt l'app en « Listed », visible de tous.
+Publiée le 23 décembre 2026 : https://apps.repebble.com/2488f33cb90f4f71a779c849
+
+Saisie dans le [Developer Dashboard](https://developer.repebble.com/dashboard), bouton **New**. `pebble publish` aurait publié cette première version en « Listed », visible de tous.
 
 | Champ | Valeur |
 |---|---|
