@@ -1,0 +1,58 @@
+{
+  "name": "llamameter-pebble",
+  "author": "BenWaraiotoko",
+  "version": "1.0.0",
+  "description": "Quotas et crédits Ollama Cloud sur Pebble Time 2",
+  "keywords": ["pebble-app"],
+  "private": true,
+  "scripts": {
+    "test": "node --test 'test/*.test.js'"
+  },
+  "dependencies": {},
+  "pebble": {
+    "displayName": "LlamaMeter",
+    "uuid": "0c178645-81b3-45cf-a77a-5285169ce91d",
+    "sdkVersion": "3",
+    "enableMultiJS": true,
+    "targetPlatforms": ["emery"],
+    "capabilities": ["configurable"],
+    "usesPermissions": [
+      {
+        "name": "Internet",
+        "parameters": { "domains": ["ollama.com"] },
+        "reason": "Pour lire ton solde Ollama Cloud",
+        "required": true
+      }
+    ],
+    "watchapp": {
+      "watchface": false
+    },
+    "messageKeys": [
+      "REFRESH",
+      "STATUS",
+      "HTTP_CODE",
+      "ACCOUNT",
+      "FETCHED_AT",
+      "PLAN",
+      "SESSION_USED",
+      "SESSION_RESET",
+      "WEEKLY_USED",
+      "WEEKLY_RESET",
+      "CREDITS_USED",
+      "CREDITS_RESET",
+      "CREDITS_BALANCE",
+      "CREDITS_ALLOWANCE",
+      "PURCHASED"
+    ],
+    "resources": {
+      "media": [
+        {
+          "type": "bitmap",
+          "name": "IMAGE_MENU_ICON",
+          "file": "images/menu_icon.png",
+          "menuIcon": true
+        }
+      ]
+    }
+  }
+}
