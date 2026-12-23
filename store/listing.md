@@ -16,7 +16,7 @@ Saisie dans le [Developer Dashboard](https://developer.repebble.com/dashboard), 
 | Website URL | https://benwaraiotoko.dev |
 | Source Code URL | https://github.com/BenWaraiotoko/llamameter-pebble |
 | Banner, Companion app | vides |
-| App visibility | **Unlisted** |
+| App visibility | **Listed** (« Unlisted » à la publication) |
 
 Les captures montrent des données fictives.
 
@@ -52,7 +52,9 @@ Create an API key on ollama.com, in Settings > Keys, then paste it into LlamaMet
 YOUR API KEY
 It stays on your phone, in the Pebble app's data. This is not the system's secure keychain. It is only sent to ollama.com, never to the watch or to the developer. The app has no server, no ads and no tracking.
 
-Requires a Pebble Time 2 and an Ollama account. Available in English and French.
+Requires a Pebble Time 2 and an Ollama account. Available in English and French. Not tested on Android yet.
+
+Feedback and bugs: https://github.com/BenWaraiotoko/llamameter-pebble/issues
 
 LlamaMeter is an independent project. It is not affiliated with, endorsed or sponsored by Ollama.
 
@@ -61,6 +63,8 @@ LlamaMeter is an independent project. It is not affiliated with, endorsed or spo
 Ta consommation Ollama Cloud, au poignet.
 
 Limites de session et de semaine ou crédits inclus, requêtes par jour, part de chaque modèle sur 7 et 30 jours. Crée une clé API sur ollama.com, dans Settings > Keys, puis colle-la dans les réglages de LlamaMeter, dans l'app Pebble. La clé reste sur ton téléphone, hors du trousseau sécurisé du système, et n'est envoyée qu'à ollama.com.
+
+Pas encore testée sur Android. Retours et bugs bienvenus sur GitHub, en français ou en anglais.
 
 LlamaMeter est un projet indépendant, ni affilié à Ollama, ni approuvé ou sponsorisé par Ollama.
 ```

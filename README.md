@@ -25,7 +25,7 @@ Quotas, crédits et requêtes [Ollama Cloud](https://ollama.com) au poignet. Ver
 
 ## Installer sur la montre
 
-1. Ouvre [la page de LlamaMeter](https://apps.repebble.com/2488f33cb90f4f71a779c849) sur ton téléphone et ajoute l'app. Il faut une Pebble Time 2.
+1. Ouvre [la page de LlamaMeter](https://apps.repebble.com/2488f33cb90f4f71a779c849) sur ton téléphone et ajoute l'app. Il faut une Pebble Time 2. L'app n'a pas encore été testée avec un téléphone Android.
 2. Accepte l'accès Internet à `ollama.com` si l'app Pebble le demande. Sans lui, la montre affiche « Hors ligne ».
 3. Crée une clé réservée à la montre dans [Settings → Keys](https://ollama.com/settings/keys), puis colle-la dans les réglages de LlamaMeter, dans l'app Pebble.
 
@@ -55,7 +55,7 @@ Avec cette méthode, le logo et la capture affichés par l'app Pebble de l'iPhon
 
 ## Publier
 
-L'app est sur l'appstore Pebble en « Unlisted » : accessible par son lien, absente de la recherche. Le contenu de la fiche est dans [store/listing.md](store/listing.md). Pour une mise à jour, change la version dans `package.json`, puis **New Release** dans le Developer Dashboard.
+L'app est sur l'appstore Pebble en « Listed ». Le contenu de la fiche est dans [store/listing.md](store/listing.md). Pour une mise à jour, change la version dans `package.json`, puis **New Release** dans le Developer Dashboard.
 
 ## Développement
 
